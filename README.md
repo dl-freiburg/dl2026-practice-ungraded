@@ -11,3 +11,4 @@ Clone once, then `git pull` after each release for the next exercise. Each folde
 - [`ex03-backprop`](ex03-backprop/)
 - [`ex04-opt`](ex04-opt/)
 - [`ex05-reg`](ex05-reg/)
+- [`ex06-cnn`](ex06-cnn/)
