@@ -13,3 +13,4 @@ Clone once, then `git pull` after each release for the next exercise. Each folde
 - [`ex05-reg`](ex05-reg/)
 - [`ex06-cnn`](ex06-cnn/)
 - [`ex07-rnn`](ex07-rnn/)
+- [`ex08-transformers`](ex08-transformers/)

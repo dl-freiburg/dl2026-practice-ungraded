@@ -1,0 +1,209 @@
+% Template for your submission.pdf. Enter your team name below, write your answers after "Answer:", and compile
+% this file to create submission.pdf.
+\documentclass[addpoints]{exam}
+
+% ---------- Fill in ----------
+\newcommand{\teamname}{my-team}  % your team name, as registered
+% ---------- End of the part to fill in ----------
+
+\newcommand{\assignmentnumber}{8}
+
+% ---------- Layout of the assignment sheets (from the sheets' macros.tex) ----------
+\usepackage{amsmath, amsfonts, amssymb}
+\usepackage{graphicx}
+\usepackage[super]{nth}
+\usepackage{parskip}
+\usepackage[hyperfootnotes=false,colorlinks]{hyperref}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[protrusion=false,expansion=false]{microtype}
+\DisableLigatures{encoding = T1, family = tt*}
+\usepackage{enumitem}
+\pagestyle{headandfoot}
+
+\newcommand{\lecture}{Deep Learning}
+\newcommand{\semester}{WS 2026/2027}
+\newcommand{\assignment}[1]{\nth{#1} Assignment}
+
+\newcommand{\formatqwithpoints}{
+\qformat{\large \thequestion. [\thepoints] \textbf{\thequestiontitle}\hfill\vrule depth \spacingbelowquestion width 0pt}
+\bonusqformat{\large \thequestion. [\thepoints] \textbf{\thequestiontitle}\hfill\vrule depth \spacingbelowquestion width 0pt}
+}
+\newcommand{\formatqwithoutpoints}{
+\qformat{\large \thequestion. \textbf{\thequestiontitle}\hfill\vrule depth \spacingbelowquestion width 0pt}
+\bonusqformat{\large \thequestion. \textbf{\thequestiontitle}\hfill\vrule depth \spacingbelowquestion width 0pt}
+}
+\newcommand{\spacingbelowquestion}{0.85em}
+\formatqwithpoints
+\bonuspointpoints{bonus point}{bonus points}
+\renewcommand{\thepartno}{\arabic{partno}}
+\renewcommand\partlabel{\thepartno)}
+\bracketedpoints
+
+\setlength\parindent{0em}
+\setlength{\parskip}{1.0em}
+\renewcommand{\baselinestretch}{1.0}
+\renewcommand{\questionshook}{\setlength{\itemsep}{0.7em}
+    \setlength{\leftmargin}{0pt}\setlength{\labelwidth}{-\labelsep}}
+\renewcommand{\partshook}{\setlength{\itemsep}{0em}
+    \setlength{\leftmargin}{1em}
+    \setlength{\labelwidth}{-\labelsep}
+}
+\setlist[itemize]{itemsep=0em,parsep=0em}
+\newcommand{\myhrule}{\rule{\textwidth}{.5pt}}
+
+\newcommand{\titledq}[2]{\titledquestion{#1}[#2]\setlength{\parskip}{1.0em}}
+\newcommand{\titledqwithparts}[1]{
+    \large \formatqwithoutpoints
+    \titledquestion{#1}[]
+    \formatqwithpoints
+    \setlength{\parskip}{1.0em}
+    \normalsize
+}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\fileref}[1]{\texttt{#1}}
+\newcommand{\tbold}[1]{\textbf{#1}}
+\newcommand{\hint}{\tbold{Hint:}\ }
+\newcommand{\answer}{\tbold{Answer:}\ }
+
+% questions and parts with the number, title and points they have on the sheet
+% (the exam class keeps counting 1, 2, 3 internally; only the printed numbers are the sheet's)
+\newcommand{\sheetnumber}{}
+\newcommand{\sheetpartnumber}{}
+\renewcommand{\thequestion}{\sheetnumber}
+\renewcommand{\thepartno}{\sheetpartnumber}
+\newcommand{\sheetq}[3]{\renewcommand{\sheetnumber}{#1}\titledq{#2}{#3}}
+\newcommand{\sheetqwithparts}[2]{\renewcommand{\sheetnumber}{#1}\titledqwithparts{#2}}
+\newcommand{\sheetpart}[3]{\renewcommand{\sheetpartnumber}{#1}\part[#2] \tbold{#3}}
+\newcommand{\sheetpartnopoints}[2]{\renewcommand{\sheetpartnumber}{#1}\part \tbold{#2}}
+\newcommand{\sheetbonuspart}[3]{\renewcommand{\sheetpartnumber}{#1}\bonuspart[#2] \tbold{#3}}
+
+\firstpageheader{Team: \teamname}{{\textbf{\lecture}}\\ Submission for the \assignment{\assignmentnumber}}{\semester}
+\firstpagefooter{}{\thepage}{}
+\runningheader{Team: \teamname}{Submission for the \assignment{\assignmentnumber}}{\semester}
+\runningfooter{}{\thepage}{}
+\headrule
+% ---------- End of the layout ----------
+
+\newcommand{\addtemplatenotes}{
+\setlength{\parskip}{0.0em}
+\small{
+\tbold{About this template:} This template contains the questions from the assignment sheet that require a
+written answer, with the original numbering and titles. While you may submit a handwritten scan instead, we
+strongly encourage using this \LaTeX{} template. \LaTeX{} is widely used for scientific papers and theses,
+especially for mathematical notation, so practicing it here is good preparation for your future research and
+thesis.
+\begin{itemize}
+    \item \tbold{Using this template:} Write your answer after \tbold{Answer:} below each question and compile
+    \code{submission.tex} to create \code{submission.pdf}.
+    \item \tbold{Showing your work:} Always provide your intermediate steps and reasoning, not just the final
+    result. For mathematical questions (derivations, proofs or calculations), show each step. For conceptual
+    questions, briefly explain the reasoning behind your answer.
+    \item \tbold{Team name \& anonymity:} Enter your team name at the top of \code{submission.tex}. Do not add
+    any other personal information, such as GitHub usernames, real names, email addresses or matriculation
+    numbers.
+    \item \tbold{How to hand in:} Commit and push \code{submission.pdf} to your team's repository together with
+    \code{submission.tex} and all files that it uses (for example, images and \code{.bib} files).
+\end{itemize}
+\myhrule%
+}%
+\setlength{\parskip}{1.0em}%
+}
+
+\begin{document}
+    \addtemplatenotes
+
+    \begin{questions}
+
+        \sheetqwithparts{1}{Warmup: The Jacobian, Implicit Attention, and Adversarial Examples}
+
+        \begin{parts}
+            \sheetpart{2}{2}{Attention on Input}
+
+            Run \fileref{plot\_attention\_on\_input.py}. Include the outputs for the four suggested samples, describe
+            what you see and briefly discuss why this makes sense or not.
+
+            \answer
+
+            % The script saves the figures in the results folder, which git ignores. Copy them next to this file,
+            % commit them as well, and uncomment:
+            % \begin{center}
+            %     \includegraphics[width=0.49\linewidth]{res18_img_and_grad0013.jpg}
+            %     \includegraphics[width=0.49\linewidth]{res18_img_and_grad0217.jpg}
+            %     \includegraphics[width=0.49\linewidth]{res18_img_and_grad0331.jpg}
+            %     \includegraphics[width=0.49\linewidth]{res18_img_and_grad0366.jpg}
+            % \end{center}
+
+            Your description and discussion.
+
+            \sheetpart{3}{1}{Adversarial Examples}
+
+            Run \fileref{plot\_adversarial\_example.py} for the three suggested samples and include the resulting
+            figures.
+
+            \answer
+
+            % The script saves the figures in the results folder, which git ignores. Copy them next to this file,
+            % commit them as well, and uncomment:
+            % \begin{center}
+            %     \includegraphics[width=0.49\linewidth]{adversarial18_img_and_grad0002.jpg}
+            %     \includegraphics[width=0.49\linewidth]{adversarial18_img_and_grad0030.jpg}
+            %     \includegraphics[width=0.49\linewidth]{adversarial18_img_and_grad0145.jpg}
+            % \end{center}
+        \end{parts}
+
+        \sheetqwithparts{2}{Learning to Count using Explicit Attention}
+
+        \begin{parts}
+            \sheetpartnopoints{3}{Training the Model}
+
+            Run \fileref{train.py} and report the final test accuracy.
+
+            \answer Test accuracy:
+
+            \sheetpart{4}{2}{Visualizing Explicit Attention}
+
+            Run \fileref{plot\_attention.py}. Include the plot and briefly discuss your observations.
+
+            \answer
+
+            % The script saves the plot as results/counting_attention.png, and git ignores the results folder. Copy
+            % it next to this file, commit it as well, and uncomment:
+            % \begin{center}
+            %     \includegraphics[width=0.7\linewidth]{counting_attention.png}
+            % \end{center}
+
+            Your observations.
+
+            \sheetbonuspart{5}{1\half}{Model with Softmax}
+
+            Verify that the performance drops if you apply the softmax operation and explain why that is the case.
+
+            \answer Test accuracy with the softmax:
+
+            Your explanation.
+        \end{parts}
+
+        \sheetqwithparts{3}{Neural Machine Translation}
+
+        \begin{parts}
+            \sheetpart{2}{1}{Translation Task}
+
+            Choose your favorite sentence and plot the corresponding attention heatmaps with the \code{--plot} flag
+            (e.g. \code{python run\_translation.py --test --line=7 --plot}). Include the plots and interpret the
+            results.
+
+            \answer
+
+            % The script saves the heatmaps as results/translation_attention_line<line>.png, and git ignores the
+            % results folder. Copy the file next to this file, commit it as well, and uncomment (here for line 7):
+            % \begin{center}
+            %     \includegraphics[width=0.8\linewidth]{translation_attention_line7.png}
+            % \end{center}
+
+            Your interpretation.
+        \end{parts}
+
+    \end{questions}
+\end{document}
